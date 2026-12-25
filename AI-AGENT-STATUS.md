@@ -7,26 +7,29 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-bubblewrap
-- **Description:** (no description)
+- **Description:** Application sandboxing engine — namespace/seccomp/bind-mount sandbox planner and launcher (bubblewrap-inspired)
 - **Implementation:** Rust — 4 source file(s), ~1867 LOC
-- **Language:** rust · **Maturity:** unknown
+- **Language:** rust · **Maturity:** Beta
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** chore: scaffold SigmaOS-bubblewrap component (2026-12-25)
-- **Working tree:** 9 uncommitted change(s)
+- **Last commit:** chore: regenerate maintenance skills from live repo state (2026-12-25)
+- **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-bubblewrap.git
 - **Unpushed commits:** 0
-- **Registry:** NOT in COMPONENTS.toml
+- **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** **MISSING** `tools-sigmaos.sh`
-- **Provides:** —
-- **Depends on:** —
+- **Provides:** sandbox-engine, sandbox-planner, app-isolation
+- **Depends on:** SigmaOS-kernel
 
 ## What's next
 
-- **Declared maturity:** `unknown`
-- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
+- **Declared maturity:** `Beta`
+- **Next milestone:** seccomp-bpf filter loading, uid/gid map writing, capset/ambient caps, --info-fd status reporting
+- **Test evidence:** 27 AAA unit tests; parser/plan/JSON/unshare-argv covered; real userns+pidns exec smoke-tested
+- Declared next milestone: seccomp-bpf filter loading, uid/gid map writing, capset/ambient caps, --info-fd status reporting
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
