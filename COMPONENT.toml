@@ -8,10 +8,10 @@ description = "Application sandboxing engine — namespace/seccomp/bind-mount sa
 upstream = []
 
 [contract]
-provides = ["sandbox-engine","sandbox-planner" "app-isolation"]
+provides = ["sandbox-engine", "sandbox-planner", "app-isolation"]
 depends_on = ["SigmaOS-kernel"]
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "27 AAA unit tests; parser/plan/JSON/unshare-argv covered; real userns+pidns exec smoke-tested"
+next_milestone = "seccomp-bpf filter loading, uid/gid map writing, capset/ambient caps, --info-fd status reporting"
