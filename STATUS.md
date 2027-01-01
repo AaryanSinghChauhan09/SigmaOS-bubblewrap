@@ -28,15 +28,10 @@
 ## What's next
 
 - **Declared maturity:** `Beta`
-- **Test evidence:** 27 AAA unit tests (parser, plan/JSON renderers,
-  unshare-argv lowering, unsupported-option gating) + 1 integration
-  test; fmt/clippy clean; real userns+pidns exec smoke-tested.
-- Next milestones: seccomp-bpf via `--seccomp` fd, uid/gid map writes
-  for `--uid`/`--gid`, capability add/drop/ambient, `--info-fd`/
-  `--json-status-fd`/`--sync-fd` channels, `--file`/`--bind-data`
-  fd mounts.
-- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state +
-  fleet connections), `COMPONENT.toml` (contract), `README.md`,
-  `wiki/` (full docs).
+- **Next milestone:** seccomp-bpf filter loading, uid/gid map writing, capset/ambient caps, --info-fd status reporting
+- **Test evidence:** 27 AAA unit tests; parser/plan/JSON/unshare-argv covered; real userns+pidns exec smoke-tested
+- Declared next milestone: seccomp-bpf filter loading, uid/gid map writing, capset/ambient caps, --info-fd status reporting
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 <!-- sigmaos-whats-next:end -->
