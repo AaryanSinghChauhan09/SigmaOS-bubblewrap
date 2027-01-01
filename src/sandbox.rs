@@ -173,6 +173,8 @@ pub struct SandboxSpec {
     pub ambient_cap_drop: Vec<String>,
     /// `--seccomp FD`.
     pub seccomp_fd: Option<i32>,
+    /// `--seccomp-default` (default syscall policy from firejail/sandbox frontend).
+    pub seccomp_default: bool,
     /// `--sync-fd FD`.
     pub sync_fd: Option<i32>,
     /// `--info-fd FD`.
@@ -207,6 +209,7 @@ impl SandboxSpec {
             ambient_cap_add: Vec::new(),
             ambient_cap_drop: Vec::new(),
             seccomp_fd: None,
+            seccomp_default: false,
             sync_fd: None,
             info_fd: None,
             json_status_fd: None,
@@ -491,6 +494,10 @@ pub fn parse_args(args: &[String]) -> Result<Invocation, ParseError> {
                 spec.seccomp_fd = Some(need_fd(args, &mut i, a)?);
                 i += 1;
             }
+            "--seccomp-default" => {
+                spec.seccomp_default = true;
+                i += 1;
+            }
             "--sync-fd" => {
                 spec.sync_fd = Some(need_fd(args, &mut i, a)?);
                 i += 1;
@@ -615,6 +622,9 @@ pub fn plan(spec: &SandboxSpec) -> Plan {
         if let Some(fd) = fd {
             fds.push(format!("{name}={fd}"));
         }
+    }
+    if spec.seccomp_default {
+        fds.push("seccomp=default".to_string());
     }
     Plan {
         namespaces,
@@ -1231,6 +1241,18 @@ mod tests {
         let unsup = res.unwrap_err();
         assert!(unsup.contains(&"--seccomp"));
         assert!(unsup.contains(&"--uid/--gid"));
+    }
+
+    #[test]
+    fn seccomp_default_parses_and_records_in_plan() {
+        // Arrange
+        let spec = run_spec(&["--seccomp-default", "--new-session", "--", "true"]);
+        // Act
+        let p = plan(&spec);
+        // Assert
+        assert!(spec.seccomp_default);
+        assert!(spec.new_session);
+        assert!(p.fds.iter().any(|f| f == "seccomp=default"));
     }
 
     #[test]
