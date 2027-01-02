@@ -1,6 +1,7 @@
 ## SigmaOS-bubblewrap
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-bubblewrap — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-bubblewrap — Regression Matrix
 - [SIGMAOS-BUBBLEWRAP_Wiki](SIGMAOS-BUBBLEWRAP_Wiki.md) — SigmaOS-SigmaOS-bubblewrap Component Wiki
 
