@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! SigmaOS-bubblewrap — thin CLI entry point.
 //!
 //! Usage: `sigmaos-bwrap [OPTIONS] -- COMMAND [ARGS...]`
